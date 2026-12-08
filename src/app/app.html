@@ -1,0 +1,21 @@
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">ANGULAR · TX SHEET CONTROL</p>
+      <h1>Monthly sales, visualized</h1>
+      <p>Column and line charts stay connected to their worksheet source.</p>
+    </div>
+    <span class="badge">Angular 22</span>
+  </header>
+  <section class="actions">
+    <button (click)="update()" [disabled]="!ready()">
+      Increase June North sales</button
+    ><button (click)="exportXlsx()" [disabled]="!ready()">Download XLSX</button>
+  </section>
+  <p class="status" role="status">{{status()}}</p>
+  @if(options();as settings){<tx-sheet-control
+    [options]="settings"
+    (ready)="onReady($event)"
+    (initializationError)="onError($event)"
+  />}
+</main>
